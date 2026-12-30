@@ -1,360 +1,323 @@
-/* ============================================================
-   Razvan Berbecar — Portfolio  ·  Editorial / Brutalist theme
-   ============================================================ */
+/* Ideea vizuală: site-ul arată ca un perete cu firme (plăci emailate, vopsite),
+   cu litere înguste și mari. Fiecare proiect are placa, culoarea și forma lui. */
 
+@font-face { font-family: "Big Shoulders"; font-weight: 700; font-display: swap; src: url("fonts/BigShoulders-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("fonts/InstrumentSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 700; font-display: swap; src: url("fonts/InstrumentSans-Bold.woff2") format("woff2"); }
+
+/* ---------- culori și distanțe: schimbă-le aici și se schimbă peste tot ---------- */
 :root {
-  --paper:    #f0ece1;
-  --paper-2:  #e7e2d4;
-  --ink:      #16130d;
-  --ink-soft: #4b463b;
-  --muted:    #8d877a;
-  --line:     rgba(22, 19, 13, 0.18);
-  --line-2:   rgba(22, 19, 13, 0.1);
-  --accent:   #e8401f;   /* vermillion */
+  --perete: #f1f3f6;      /* fundalul paginii */
+  --alb: #ffffff;
+  --cerneala: #0e1a3a;    /* textul */
+  --cerneala-slab: #48526e;
+  --albastru: #153a8f;    /* placa principală */
+  --galben: #ffb92e;      /* butoane și contact */
 
-  --display: "Syne", sans-serif;
-  --mono:    "Space Mono", ui-monospace, monospace;
+  --margine: 12px;        /* de la marginea ecranului la plăci */
+  --interior: 1.5rem;     /* din marginea plăcii la text */
+  --spatiu: 6rem;         /* între secțiuni */
+  --colt: 6px;
 
-  --maxw: 1240px;
-  --pad: clamp(1rem, 4vw, 2.6rem);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --titlu: "Big Shoulders", "Arial Narrow", Impact, sans-serif;
+  --corp: "Instrument Sans", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (min-width: 800px) {
+  :root { --margine: 28px; --interior: 2.5rem; --spatiu: 10rem; }
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
+/* ---------- baza ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  font-family: var(--mono);
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.6;
-  font-size: 15px;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  font: 400 1.0625rem/1.55 var(--corp);
+  color: var(--cerneala);
+  background: var(--perete);
 }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--cerneala); outline-offset: 3px; box-shadow: 0 0 0 3px var(--alb); }
 
-a { color: inherit; text-decoration: none; }
-strong { font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--accent); }
-::selection { background: var(--accent); color: var(--paper); }
-
-/* paper grain overlay */
-.grain {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  opacity: 0.5; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-}
-
-main, .top, .footer { position: relative; z-index: 2; }
-
-/* ============================================================
-   Loading screen
-   ============================================================ */
-.loader {
-  position: fixed; inset: 0; z-index: 100;
-  background: var(--ink);
-  color: var(--paper);
-  display: flex; align-items: flex-end; justify-content: space-between;
-  padding: var(--pad);
-}
-.loader__row {
-  width: 100%;
-  display: flex; align-items: flex-end; justify-content: space-between;
-  border-top: 1px solid rgba(240, 236, 225, 0.25);
-  padding-top: 1.2rem;
-}
-.loader__label { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.3em; }
-.loader__count {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(4rem, 18vw, 13rem);
-  line-height: 0.85;
-}
-
-/* ============================================================
-   Top bar
-   ============================================================ */
-.top {
-  position: fixed; top: 0; left: 0; width: 100%;
-  display: flex; align-items: center; gap: 1.5rem;
-  padding: 1.1rem var(--pad);
-  background: rgba(240, 236, 225, 0.8);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--ink);
-  z-index: 50;
-  font-size: 0.78rem; letter-spacing: 0.06em;
-}
-.top__name { font-weight: 700; letter-spacing: 0.04em; }
-.top__status {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  margin-left: auto; color: var(--ink-soft); font-size: 0.72rem;
-}
-.top__dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 1.7s var(--ease) infinite;
-}
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-.top__nav { display: flex; gap: 1.3rem; }
-.top__nav a { position: relative; }
-.top__nav a::after {
-  content: ""; position: absolute; left: 0; bottom: -3px;
-  width: 0; height: 2px; background: var(--accent);
-  transition: width 0.3s var(--ease);
-}
-.top__nav a:hover::after { width: 100%; }
-@media (max-width: 760px) {
-  .top__status { display: none; }
-  .top__name { margin-right: auto; }
-}
-@media (max-width: 520px) {
-  .top__nav { gap: 0.8rem; font-size: 0.72rem; }
-}
-
-/* ============================================================
-   Layout / sections
-   ============================================================ */
-.section {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: clamp(4rem, 11vh, 8rem) var(--pad);
-  border-top: 1px solid var(--line);
-}
-.sec-head {
-  display: flex; align-items: baseline; gap: 1rem;
-  margin-bottom: 3rem;
-  font-family: var(--mono);
-  font-size: 0.8rem; letter-spacing: 0.2em;
-}
-.sec-head__idx { color: var(--accent); font-weight: 700; }
-.sec-head__label { color: var(--ink-soft); }
-
-/* ============================================================
-   Hero
-   ============================================================ */
-.hero {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  min-height: 100vh;
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 8rem var(--pad) 5rem;
-}
-.hero__meta {
-  display: flex; gap: 2.5rem; flex-wrap: wrap;
-  font-family: var(--mono); font-size: 0.78rem;
-  letter-spacing: 0.16em; color: var(--ink-soft);
-  margin-bottom: 1.6rem;
-}
-.hero__name {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(3rem, 9vw, 12rem); /* fallback; JS fits each line to width */
-  line-height: 0.86;
-  letter-spacing: -0.02em;
+h1, h2, h3, h4, .oras, .telefon-mare, .nume {
+  margin: 0;
+  font-family: var(--titlu);
+  font-weight: 700;
+  line-height: .95;
   text-transform: uppercase;
 }
-.hero__name .l { display: block; overflow: hidden; }
-.hero__name .l span { display: inline-block; white-space: nowrap; line-height: 0.92; }
-.hero__name .l:nth-child(2) span { color: var(--accent); }
-.hero__bottom {
-  display: flex; justify-content: space-between; align-items: flex-end;
-  flex-wrap: wrap; gap: 1.6rem;
-  margin-top: 2.4rem;
-  border-top: 1px solid var(--line);
-  padding-top: 1.6rem;
+h2 { font-size: clamp(3.75rem, 9vw, 8rem); line-height: .92; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+
+.antet, main, footer { max-width: 1440px; margin-inline: auto; padding-inline: var(--margine); }
+section { scroll-margin-top: 1.5rem; }
+
+/* ---------- butoane ---------- */
+.butoane { display: flex; flex-wrap: wrap; gap: .75rem; }
+.buton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: .75rem 1.5rem;
+  border: 2px solid var(--galben); border-radius: var(--colt);
+  background: var(--galben); color: var(--cerneala);
+  font-weight: 700; text-decoration: none; text-align: center;
+  transition: background-color .2s, color .2s, border-color .2s;
 }
-.hero__tag {
-  font-family: var(--mono);
-  font-size: clamp(0.95rem, 2vw, 1.15rem);
-  max-width: 34ch;
-}
-.hero__tag .mark {
-  background: var(--accent); color: var(--paper);
-  padding: 0 0.3em;
-}
-.hero__roles {
-  display: flex; flex-direction: column; align-items: flex-end;
-  font-family: var(--mono); font-size: 0.78rem;
-  letter-spacing: 0.1em; color: var(--ink-soft); gap: 0.2rem;
-  text-align: right;
-}
-@media (max-width: 640px) {
-  .hero__roles { align-items: flex-start; text-align: left; }
+.buton:hover { background: var(--alb); border-color: var(--alb); }
+.buton-contur { background: transparent; border-color: currentColor; color: inherit; }
+.buton-contur:hover { background: var(--cerneala); border-color: var(--cerneala); color: var(--alb); }
+.buton-inchis { background: var(--cerneala); border-color: var(--cerneala); color: var(--alb); }
+.buton-inchis:hover { color: var(--cerneala); }
+
+/* ---------- antet ---------- */
+.antet { padding-block: 1rem .25rem; }
+.nume { display: inline-flex; align-items: center; min-height: 44px; margin-left: .5rem; font-size: 1.75rem; text-decoration: none; }
+nav { display: flex; justify-content: space-between; padding-inline: .5rem; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: 1rem; text-decoration-color: transparent; transition: text-decoration-color .2s; }
+nav a:hover { text-decoration-color: currentColor; }
+@media (min-width: 700px) {
+  .antet { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
+  nav { gap: 2.25rem; }
 }
 
-/* ============================================================
-   About
-   ============================================================ */
-.about__grid {
-  display: grid; grid-template-columns: 1.1fr 1fr;
-  gap: clamp(2rem, 6vw, 5rem);
-  margin-bottom: 4rem;
+/* ---------- placa principală ---------- */
+.firma, .oras, .contact {
+  /* linia subțire din interiorul plăcii */
+  outline: 2px solid currentColor; outline-offset: -9px;
+  border-radius: calc(var(--colt) * 2);
 }
-.about__lead {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+.firma {
+  container-type: inline-size;
+  padding: 2.25rem var(--interior) 2.25rem;
+  background: var(--albastru); color: var(--alb);
 }
-.about__col p { color: var(--ink-soft); margin-bottom: 1.2rem; max-width: 50ch; }
-@media (max-width: 800px) { .about__grid { grid-template-columns: 1fr; } }
+/* titlul mare: 1cqi = 1% din lățimea plăcii, de aceea umple mereu rândul */
+h1 { white-space: nowrap; line-height: 1; }
+h1 span { font-size: 15.5cqi; }
+.t1, .t4 { display: block; }
+.t2, .t3 { line-height: 1.15; }
+h1 .t1 { font-size: 24.4cqi; margin-bottom: .05em; }
+h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentru virgulele de la ș și ț */
+.firma-jos { margin-top: 1.75rem; font-size: 1.1875rem; }
+.firma-jos .butoane { display: none; } /* pe telefon sunt în bara de jos */
 
-/* CV table */
-.cv { border-top: 1px solid var(--ink); }
-.cv__row {
-  display: grid; grid-template-columns: 100px 1fr 1fr;
-  gap: 1rem;
-  padding: 1.1rem 0.5rem;
-  border-bottom: 1px solid var(--line);
-  align-items: baseline;
-  transition: background 0.3s var(--ease), padding-left 0.3s var(--ease),
-              color 0.3s var(--ease);
+@media (min-width: 700px) {
+  .firma { padding-block: 3rem; }
+  h1 .t1, h1 .t2 { display: inline; font-size: 13cqi; }
+  h1 .t3, h1 .t4 { display: inline; font-size: 13.6cqi; line-height: 1.12; }
+  .t3::before { content: "\A"; white-space: pre; }
+  .firma-jos { display: grid; gap: 1.75rem; margin-top: 2.5rem; font-size: 1.375rem; line-height: 1.45; }
+  .firma-jos p { max-width: 36rem; }
+  .firma-jos .butoane { display: flex; font-size: 1.0625rem; }
 }
-.cv__row--head {
-  font-size: 0.72rem; letter-spacing: 0.2em; color: var(--muted);
-  border-bottom-color: var(--ink);
-}
-.cv__row:not(.cv__row--head):hover {
-  background: var(--ink);
-  color: var(--paper);
-  padding-left: 1.2rem;
-}
-.cv__year { font-weight: 700; color: var(--accent); }
-.cv__row:hover .cv__year { color: var(--paper); }
-.cv__role { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
-.cv__org { color: inherit; font-size: 0.9rem; }
-@media (max-width: 620px) {
-  .cv__row { grid-template-columns: 70px 1fr; }
-  .cv__org { grid-column: 2; color: var(--muted); }
-  .cv__row:hover .cv__org { color: var(--paper); }
+@media (min-width: 1100px) {
+  .firma-jos { grid-template-columns: 1fr auto; align-items: end; }
 }
 
-/* ============================================================
-   Work list
-   ============================================================ */
-.worklist { border-top: 1px solid var(--ink); }
-.row {
+/* ---------- orașele ---------- */
+.orase { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; margin-top: 10px; }
+.oras {
+  display: grid; place-items: center; min-height: 7rem;
+  background: var(--alb); color: var(--albastru); font-size: 3.75rem;
+}
+.orase p { grid-column: 1 / -1; padding: 1rem .5rem 0; font-size: 1.1875rem; }
+@media (min-width: 800px) {
+  .orase { grid-template-columns: 1fr 1.2fr 1.6fr; align-items: center; }
+  .oras { min-height: 9.5rem; font-size: 5.5rem; }
+  .orase p { grid-column: auto; padding: 0 0 0 2rem; font-size: 1.375rem; line-height: 1.4; }
+}
+
+/* ---------- servicii ---------- */
+.servicii { margin-top: var(--spatiu); padding-inline: .5rem; }
+.servicii-titlu p { margin-top: 1.5rem; font-size: 1.1875rem; }
+.servicii-titlu a { font-weight: 700; white-space: nowrap; padding-block: .7rem; }
+.tablou { list-style: none; margin: 2.5rem 0 0; padding: 0; border-bottom: 3px solid; }
+.tablou li { padding: 1.25rem 0 1.75rem; border-top: 3px solid; }
+.tablou h3 { font-size: 2.5rem; line-height: 1.06; color: var(--albastru); transition: transform .25s; }
+.tablou li:hover h3 { transform: translateX(.6rem); }
+.tablou p { margin-top: .75rem; color: var(--cerneala-slab); }
+@media (min-width: 1000px) {
+  .servicii { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
+  .servicii-titlu { position: sticky; top: 2.5rem; }
+  .servicii-titlu p { max-width: 24rem; }
+  .tablou { margin-top: 0; }
+  .tablou li { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 1.75rem 0 3.25rem; }
+  .tablou h3 { font-size: 3.25rem; }
+  .tablou p { margin-top: .35rem; }
+}
+
+/* ---------- proiecte: titlul ---------- */
+#proiecte { margin-top: var(--spatiu); }
+.proiecte-titlu { padding-inline: .5rem; margin-bottom: 2rem; }
+.proiecte-titlu p { margin-top: 1rem; max-width: 24rem; color: var(--cerneala-slab); }
+@media (min-width: 800px) {
+  .proiecte-titlu { display: flex; justify-content: space-between; align-items: end; }
+}
+
+/* ---------- proiecte: plăcile ---------- */
+.placi { display: grid; gap: 10px; }
+.placa {
   display: grid;
-  grid-template-columns: 60px 1fr auto;
-  align-items: center;
-  gap: 1.4rem;
-  padding: 1.8rem 0.5rem;
-  border-bottom: 1px solid var(--line);
-  position: relative;
-  transition: padding-left 0.4s var(--ease), background 0.4s var(--ease),
-              color 0.4s var(--ease);
+  border-radius: var(--colt);
+  background: var(--fond); color: var(--scris);
 }
-.row__idx { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
-.row__name {
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(1.5rem, 4.5vw, 3rem);
-  letter-spacing: -0.02em; line-height: 1;
-}
-.row__stack { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft); text-align: right; }
-.row__detail {
-  grid-column: 2 / -1;
-  font-family: var(--mono); font-size: 0.88rem; color: var(--ink-soft);
-  max-height: 0; overflow: hidden; opacity: 0;
-  transition: max-height 0.5s var(--ease), opacity 0.4s var(--ease),
-              margin-top 0.4s var(--ease);
-}
-.row:hover {
-  background: var(--accent);
-  color: var(--paper);
-  padding-left: 1.4rem;
-}
-.row:hover .row__idx,
-.row:hover .row__stack { color: rgba(240, 236, 225, 0.85); }
-.row:hover .row__detail { max-height: 80px; opacity: 1; margin-top: 0.6rem; }
-@media (max-width: 680px) {
-  .row { grid-template-columns: 40px 1fr; }
-  .row__stack { grid-column: 2; text-align: left; font-size: 0.74rem; }
-  .row__detail { grid-column: 1 / -1; }
+.placa-text { container-type: inline-size; display: flex; flex-direction: column; padding: 1.5rem var(--interior) 0; }
+.placa h3 { font-size: var(--marime); line-height: .92; } /* numele umple lățimea plăcii */
+.detalii { margin: 1.25rem 0 1.5rem; }
+.ce-este { font-size: 1.375rem; line-height: 1.25; font-weight: 700; margin-bottom: .5rem; }
+.stare {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1rem;
+  min-height: 3.5rem; margin-top: auto; padding-block: .75rem;
+  border-top: 2px solid; font-size: 1rem;
 }
 
-/* ============================================================
-   Stack
-   ============================================================ */
-.stacklist {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.6rem, 5.5vw, 3.4rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-.stacklist span {
-  display: inline-block;
-  transition: color 0.25s var(--ease), transform 0.25s var(--ease);
-}
-.stacklist i { color: var(--line); font-style: normal; padding: 0 0.2em; }
-.stacklist span:hover { color: var(--accent); transform: translateY(-4px); }
+.frontrow { --fond: #c5301f; --scris: #ffffff; --marime: 24.4cqi; }
+.orar     { --fond: #0c5560; --scris: #ffffff; --marime: 24.6cqi; }
+.freight  { --fond: #f68f47; --scris: #0e1a3a; --marime: 19.4cqi; }
+.freshly  { --fond: #b4dc7a; --scris: #0e1a3a; --marime: 33.3cqi; }
+.edge     { --fond: #c3dff0; --scris: #0e1a3a; --marime: 55cqi; }
 
-/* ============================================================
-   Contact
-   ============================================================ */
-.contact__big {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(4rem, 18vw, 16rem); /* fallback; JS fits each line to width */
-  line-height: 0.82;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  margin-bottom: 2.5rem;
+/* FrontRow are formă de bilet: linie punctată și două decupaje rotunde */
+.frontrow {
+  --rupere: calc(100% - 3.5rem);
+  mask: radial-gradient(circle 13px at 0 var(--rupere), #0000 97%, #000),
+        radial-gradient(circle 13px at 100% var(--rupere), #0000 97%, #000);
+  mask-composite: intersect;
 }
-.contact__big .l { display: block; overflow: hidden; }
-.contact__big .l span { display: inline-block; white-space: nowrap; line-height: 0.9; }
-.contact__big .l:nth-child(2) span { color: var(--accent); }
-.contact__mail {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: clamp(1rem, 3.4vw, 1.9rem);
-  font-weight: 700;
-  border-bottom: 3px solid var(--ink);
-  padding-bottom: 0.2rem;
-  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
-  will-change: transform;
+.frontrow .stare { border-top-style: dashed; }
+/* FreightParse: colț îndoit, ca la o foaie. Freshly: colț de frunză. Edge: pârtie. */
+.freight { clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%); }
+.freight .placa-text { padding-top: 2.75rem; }
+.freshly { border-bottom-right-radius: 8rem; }
+.freshly:has(.poza) { border-bottom-right-radius: var(--colt); }
+.edge { background: var(--alb); overflow: hidden; }
+.edge h3 {
+  margin: -1.5rem calc(var(--interior) * -1) 0; padding: 1.5rem var(--interior) 3.75rem;
+  background: var(--fond); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5rem), 0 100%);
 }
-.contact__mail span { display: inline-block; transition: transform 0.3s var(--ease); }
-.contact__mail:hover { color: var(--accent); border-color: var(--accent); }
-.contact__mail:hover span { transform: translate(4px, -4px); }
-.contact__links {
-  display: flex; gap: 2rem; margin-top: 3rem;
-  font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.1em;
-}
-.contact__links a { position: relative; }
-.contact__links a::after {
-  content: ""; position: absolute; left: 0; bottom: -4px;
-  width: 100%; height: 2px; background: var(--ink);
-  transform: scaleX(0); transform-origin: left;
-  transition: transform 0.3s var(--ease), background 0.3s var(--ease);
-}
-.contact__links a:hover::after { transform: scaleX(1); background: var(--accent); }
+.edge .detalii { margin-top: .75rem; }
 
-/* ============================================================
-   Footer
-   ============================================================ */
-.footer {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 2.4rem var(--pad) 4rem;
-  border-top: 1px solid var(--ink);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
-  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em;
-  color: var(--ink-soft);
+/* capturile */
+.placa:has(.poza) { align-content: space-between; }
+.poza img { transition: scale .5s; }
+.poza:hover img { scale: 1.02; }
+.poza { position: relative; display: block; overflow: hidden; border-radius: var(--colt); background: var(--alb); }
+.poza::after {
+  content: "Măriți"; position: absolute; right: 0; bottom: 0;
+  padding: .5rem .9rem; border-top-left-radius: var(--colt);
+  background: var(--cerneala); color: var(--alb); font-size: .9375rem; font-weight: 700; line-height: 1.2;
+}
+.poza:hover::after { background: var(--galben); color: var(--cerneala); }
+.placa .poza { margin: .25rem 10px 10px; }
+/* captură de telefon: se vede partea de sus, restul la apăsare */
+.placa .poza-telefon { width: min(17rem, 80%); max-height: 24rem; justify-self: center; margin: 1rem 0 0; border-radius: 1.25rem 1.25rem 0 0; }
+
+/* graficul de ture e foarte lat: pe telefon se vede mărit, doar o parte din el */
+@media (max-width: 799px) {
+  .frontrow:has(.poza) { mask: none; } /* pe telefon, decupajele biletului ar cădea peste captură */
+  .orar .poza { height: 340px; }
+  .orar .poza img { width: 1000px; max-width: none; margin-top: -50px; }
 }
 
-/* ============================================================
-   Reveal base state
-   ============================================================ */
-[data-reveal] { opacity: 0; transform: translateY(26px); }
+@media (min-width: 800px) {
+  .placi { grid-template-columns: 7fr 5fr; gap: 14px; }
+  .lata { grid-column: 1 / -1; }
+  .freight { grid-row: span 2; }
 
+  /* placă lată fără captură: numele mare, textul pe două coloane */
+  .lata:not(:has(.poza)) .detalii { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-block: 1.5rem 2rem; }
+  .lata:not(:has(.poza)) .ce-este { font-size: 2rem; margin: 0; }
+  /* placă lată cu captură: text în stânga, captura în dreapta */
+  .lata:has(.poza) { grid-template-columns: 4fr 7fr; align-content: stretch; }
+  .lata:has(.poza) .placa-text { padding-top: 2.25rem; }
+  .lata .poza { margin: 14px 14px 14px 0; align-self: center; }
+  .placa .poza:not(.poza-telefon) { margin-bottom: 14px; }
+
+  /* după ce Freshly sau Edge au captură: FreightParse trece pe toată lățimea */
+  .placi:has(.poza-telefon) { grid-template-columns: 1fr 1fr; }
+  .placi:has(.poza-telefon) .freight { grid-column: 1 / -1; grid-row: auto; grid-template-columns: 5fr 7fr; align-content: stretch; }
+  .placi:has(.poza-telefon) .freight .poza { margin: 50px 14px 14px 0; align-self: center; }
+}
+
+/* ---------- alte proiecte ---------- */
+.alte-titlu { margin: 5rem .5rem 1.5rem; font-size: 3rem; }
+.alte { display: grid; gap: 2.5rem; }
+.alte article > :not(.poza) { margin-inline: .5rem; }
+.alte h4 { margin-top: 1.25rem; font-size: 2rem; line-height: 1.1; }
+.alte p { margin-top: .4rem; color: var(--cerneala-slab); }
+.alte .fara-poza { border-top: 3px solid; margin-inline: .5rem; }
+.alte article.fara-poza > * { margin-inline: 0; }
+@media (min-width: 800px) {
+  .alte { grid-template-columns: repeat(12, 1fr); column-gap: 14px; row-gap: 3rem; }
+  .alte article { grid-column: span 6; }
+  .alte .poza img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; }
+}
+
+/* ---------- despre mine ---------- */
+.despre { margin-block: var(--spatiu); padding-inline: .5rem; }
+.despre-text { margin: 1.5rem 0 2rem; font-size: clamp(1.4375rem, 2.6vw, 2.25rem); line-height: 1.35; }
+@media (min-width: 1000px) {
+  .despre { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; }
+  .despre-text { margin-top: .25rem; }
+}
+
+/* ---------- contact ---------- */
+.contact {
+  container-type: inline-size;
+  padding: 2.25rem var(--interior);
+  background: var(--galben); color: var(--cerneala);
+}
+.contact > p { margin-top: .75rem; font-size: 1.1875rem; }
+.telefon-mare {
+  display: block; margin: 1.5rem 0 1.75rem;
+  font-size: 19.3cqi; line-height: 1; white-space: nowrap; text-decoration: none;
+}
+.telefon-mare:hover { color: var(--albastru); }
+.contact .buton { flex: 1 1 18rem; padding-inline: .75rem; }
+@media (min-width: 800px) {
+  .contact { padding-block: 3rem; }
+  .contact .buton { flex: 0 1 auto; padding-inline: 1.75rem; }
+}
+
+footer { padding-block: 2rem; font-size: 1rem; color: var(--cerneala-slab); }
+footer p { padding-inline: .5rem; }
+@media (min-width: 800px) { footer { display: flex; justify-content: space-between; } }
+
+/* ---------- bara de jos, doar pe telefon ---------- */
+.bara-telefon {
+  position: fixed; inset: auto 0 0; z-index: 10;
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--cerneala);
+}
+.bara-telefon a { display: grid; place-items: center; min-height: 60px; font-size: 1.125rem; font-weight: 700; text-decoration: none; color: var(--alb); }
+.bara-telefon a:last-child { background: var(--galben); color: var(--cerneala); }
+.bara-telefon a:focus-visible { outline-offset: -6px; box-shadow: none; outline-color: currentColor; }
+body { padding-bottom: 60px; }
+@media (min-width: 700px) {
+  .bara-telefon { display: none; }
+  body { padding-bottom: 0; }
+}
+
+/* ---------- mișcare la derulare ----------
+   Doar decor: fără ea (browsere mai vechi, „reduce mișcarea”) pagina e completă. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* plăcile se îndreaptă când apar, ca o firmă agățată */
+    .placa, .contact {
+      transform-origin: 0 0;
+      animation: asezare linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 60%;
+    }
+    @keyframes asezare { from { transform: translateY(40px) rotate(1.5deg); } }
+
+    /* pe telefon, graficul de ture alunecă spre stânga pe măsură ce derulați */
+    @media (max-width: 799px) {
+      .orar .poza img { animation: alunecare linear both; animation-timeline: view(); animation-range: contain 0% contain 100%; }
+      @keyframes alunecare { to { transform: translateX(-32%); } }
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .marquee__track { animation: none !important; }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }

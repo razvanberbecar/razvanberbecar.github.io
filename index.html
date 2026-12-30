@@ -1,204 +1,225 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Razvan Berbecar — Full-Stack Developer building full-stack web apps and AI-powered tools that actually ship." />
-  <title>Razvan Berbecar — Full-Stack Developer</title>
-
-  <!-- Fonts: Syne (display) + Space Mono (labels/body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="style.css?v=3" />
-
-  <!-- GSAP via CDN -->
-  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berbecar Group | Site-uri și aplicații pentru firme din Cluj și Zalău</title>
+  <meta name="description" content="Site-uri de prezentare, mentenanță, aplicații web și mobile și automatizări cu AI pentru firme mici din Cluj, Zalău și toată România.">
+  <meta name="theme-color" content="#f1f3f6">
+  <meta property="og:title" content="Berbecar Group | Site-uri și aplicații pentru firme mici">
+  <meta property="og:description" content="Ne putem întâlni în Cluj sau Zalău. Lucrăm pentru firme din toată România.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://razvanberbecar.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23153a8f'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='2' fill='none' stroke='white'/%3E%3Ctext x='16' y='21.5' font-family='Arial Narrow,Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EBG%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/BigShoulders-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
-  <!-- ===== Loading screen ===== -->
-  <div class="loader" id="loader">
-    <div class="loader__row">
-      <span class="loader__label">LOADING</span>
-      <span class="loader__count"><span id="loaderCount">000</span></span>
-    </div>
-  </div>
-
-  <!-- paper grain -->
-  <div class="grain"></div>
-
-  <!-- ===== Top bar ===== -->
-  <header class="top" id="top">
-    <a href="#hero" class="top__name" data-cursor>RAZVAN BERBECAR</a>
-    <div class="top__status" data-cursor><span class="top__dot"></span>AVAILABLE FOR WORK</div>
-    <nav class="top__nav">
-      <a href="#about" data-cursor>About</a>
-      <a href="#work" data-cursor>Work</a>
-      <a href="#stack" data-cursor>Stack</a>
-      <a href="#contact" data-cursor>Contact</a>
+  <header class="antet">
+    <a class="nume" href="#">Berbecar Group</a>
+    <nav aria-label="Meniu">
+      <a href="#servicii">Servicii</a>
+      <a href="#proiecte">Proiecte</a>
+      <a href="#despre">Despre noi</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
-    <!-- ===== Hero ===== -->
-    <section class="hero" id="hero">
-      <div class="hero__meta">
-        <span data-reveal>(01) — PORTFOLIO</span>
-        <span data-reveal>CLUJ-NAPOCA, RO</span>
-        <span data-reveal>EST. 2026</span>
-      </div>
-      <h1 class="hero__name">
-        <span class="l"><span>RAZVAN</span></span>
-        <span class="l"><span>BERBECAR</span></span>
-      </h1>
-      <div class="hero__bottom">
-        <p class="hero__tag" data-reveal>
-          I build full-stack web apps and AI-powered tools that <span class="mark">actually ship.</span>
-        </p>
-        <div class="hero__roles" data-reveal>
-          <span>Full-Stack Developer</span>
-          <span>AI Integrations</span>
-          <span>CS @ Babeș-Bolyai</span>
+
+    <!-- ========== INTRODUCERE ==========
+         Titlul umple exact lățimea plăcii. Dacă îi schimbi textul, potrivește și
+         mărimile din style.css, la "titlul mare". -->
+    <section class="firma">
+      <h1><span class="t1">Site-uri și </span><span class="t2">aplicații </span><span class="t3">pentru </span><span class="t4">firme mici</span></h1>
+      <div class="firma-jos">
+        <p>Suntem Berbecar Group. Vă putem face un site de prezentare, o aplicație sau o automatizare care vă scapă de munca repetitivă.</p>
+        <div class="butoane">
+          <a class="buton" href="https://wa.me/40749293596?text=Bun%C4%83%20ziua!%20Am%20v%C4%83zut%20site-ul%20dumneavoastr%C4%83%20%C8%99i%20a%C8%99%20vrea%20s%C4%83%20discut%C4%83m.">Scrieți-ne pe WhatsApp</a>
+          <a class="buton buton-contur" href="tel:+40749293596">Sunați: 0749 293 596</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== About ===== -->
-    <section class="section about" id="about">
-      <div class="sec-head">
-        <span class="sec-head__idx" data-reveal>(02)</span>
-        <span class="sec-head__label" data-reveal>ABOUT</span>
-      </div>
-      <div class="about__grid">
-        <p class="about__lead" data-reveal>
-          A full-stack developer who likes shipping real things — from generative-AI
-          tooling to trading bots and mobile apps.
-        </p>
-        <div class="about__col">
-          <p data-reveal>
-            Currently interning at <strong>Siemens Digital</strong>, developing a
-            generative AI application for computational geometry simulation.
-            Previously at <strong>NTT Data</strong>, bridging legacy COBOL systems
-            with modern Java / Spring Boot architectures.
-          </p>
-          <p data-reveal>
-            First-year Computer Science student at <strong>Babeș-Bolyai
-            University</strong>, Cluj-Napoca — turning ideas into things people
-            can actually use.
-          </p>
-        </div>
-      </div>
-
-      <!-- experience table -->
-      <div class="cv">
-        <div class="cv__row cv__row--head" data-reveal>
-          <span>Year</span><span>Role</span><span>Where</span>
-        </div>
-        <div class="cv__row" data-reveal data-cursor>
-          <span class="cv__year">2026</span>
-          <span class="cv__role">Software Engineer Intern</span>
-          <span class="cv__org">Siemens Digital</span>
-        </div>
-        <div class="cv__row" data-reveal data-cursor>
-          <span class="cv__year">2025</span>
-          <span class="cv__role">Software Engineer Intern</span>
-          <span class="cv__org">NTT Data Romania</span>
-        </div>
-        <div class="cv__row" data-reveal data-cursor>
-          <span class="cv__year">2024</span>
-          <span class="cv__role">BSc Computer Science</span>
-          <span class="cv__org">Babeș-Bolyai University</span>
-        </div>
-      </div>
+    <section class="orase" aria-label="Unde ne putem întâlni">
+      <span class="oras" aria-hidden="true">Cluj</span>
+      <span class="oras" aria-hidden="true">Zalău</span>
+      <p><strong>Ne putem întâlni față în față în Cluj sau Zalău.</strong> Lucrăm și pentru firme din toată România.</p>
     </section>
 
-    <!-- ===== Work ===== -->
-    <section class="section work" id="work">
-      <div class="sec-head">
-        <span class="sec-head__idx" data-reveal>(03)</span>
-        <span class="sec-head__label" data-reveal>SELECTED WORK</span>
+    <!-- ========== SERVICII ========== -->
+    <section id="servicii" class="servicii">
+      <div class="servicii-titlu">
+        <h2>Cu ce vă putem ajuta</h2>
+        <p>Nu știți exact de ce aveți nevoie? <a href="#contact">Povestiți-ne problema</a> în cuvintele dumneavoastră.</p>
+      </div>
+      <ul class="tablou">
+        <li>
+          <h3>Site de prezentare</h3>
+          <p>O pagină clară despre firma dumneavoastră: ce faceți, unde sunteți și cum vă pot contacta clienții. Ușor de citit și pe telefon.</p>
+        </li>
+        <li>
+          <h3>Mentenanță și suport</h3>
+          <p>Aveți deja un site sau o aplicație? Ne ocupăm de modificări, de actualizări și de problemele care apar.</p>
+        </li>
+        <li>
+          <h3>Aplicații web și mobile</h3>
+          <p>Când un tabel sau o foaie de hârtie nu mai ajunge: o aplicație în browser sau pe telefon, potrivită cu felul în care lucrați.</p>
+        </li>
+        <li>
+          <h3>Automatizări cu AI</h3>
+          <p>Treburile care se repetă, de exemplu copiatul datelor din documente, pot fi preluate de calculator. Dumneavoastră doar verificați.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== PROIECTE ==========
+         CUM ADAUGI O CAPTURĂ la FrontRow, Freshly sau Edge:
+         1. Pune imaginea în folderul img/, de exemplu img/frontrow.webp
+         2. Copiază rândurile de mai jos imediat înainte de </article> la proiectul respectiv
+            și schimbă numele fișierului, lățimea, înălțimea și descrierea:
+
+            <a class="poza" href="img/frontrow.webp">
+              <img src="img/frontrow.webp" width="1440" height="900" loading="lazy" alt="Ce se vede în imagine">
+            </a>
+
+         Pentru o captură de telefon (înaltă și îngustă) scrie class="poza poza-telefon".
+         Placa se rearanjează singură. -->
+    <section id="proiecte">
+      <div class="proiecte-titlu">
+        <h2>Proiecte</h2>
+        <p>Capturile folosesc date inventate. Apăsați pe o imagine ca să o măriți.</p>
       </div>
 
-      <div class="worklist">
-        <article class="row" data-reveal data-cursor data-label="VIEW">
-          <span class="row__idx">01</span>
-          <h3 class="row__name">Planex</h3>
-          <span class="row__stack">React · Node.js · GraphQL · WebSockets</span>          <p class="row__detail">Full-stack task manager with real-time collaboration and complete test coverage — built end to end.</p>
+      <div class="placi">
+
+        <!-- 1. FrontRow -->
+        <article class="placa lata frontrow">
+          <div class="placa-text">
+            <h3>FrontRow</h3>
+            <div class="detalii">
+              <p class="ce-este">Vânzare de bilete</p>
+              <p>Bilete vândute online. Cumpărătorul primește confirmarea pe e-mail și un cod QR.</p>
+            </div>
+            <p class="stare">Proiect propriu, funcțional</p>
+          </div>
         </article>
 
-        <article class="row" data-reveal data-cursor data-label="VIEW">
-          <span class="row__idx">02</span>
-          <h3 class="row__name">L2 Security Scanner</h3>
-          <span class="row__stack">FastAPI · React · Slither · Python</span>          <p class="row__detail">FastAPI + React dashboard running Slither static analysis on smart contracts, with automated email digests.</p>
+        <!-- 2. Hospital Scheduler -->
+        <article class="placa lata orar">
+          <div class="placa-text">
+            <h3>Hospital Scheduler</h3>
+            <div class="detalii">
+              <p class="ce-este">Orare pentru spital</p>
+              <p>Generează graficul de ture pentru asistente și infirmieri. Graficul poate fi verificat, modificat și exportat în Excel.</p>
+            </div>
+            <p class="stare"><strong>Este folosit</strong> <span>Realizat împreună cu David</span></p>
+          </div>
+          <a class="poza" href="img/spital.webp">
+            <img src="img/spital.webp" width="1600" height="863" loading="lazy" alt="Grafic de ture pe o lună, cu ture de zi și de noapte">
+          </a>
         </article>
 
-        <article class="row" data-reveal data-cursor data-label="VIEW">
-          <span class="row__idx">03</span>
-          <h3 class="row__name">Crypto Trading Bot</h3>
-          <span class="row__stack">Freqtrade · Docker · Azure · Python</span>          <p class="row__detail">Dockerized Freqtrade strategy deployed on an Azure VM, running live dry-run data around the clock.</p>
+        <!-- 3. FreightParse -->
+        <article class="placa freight">
+          <div class="placa-text">
+            <h3>FreightParse</h3>
+            <div class="detalii">
+              <p class="ce-este">Citește documente de transport</p>
+              <p>Extrage cu AI datele din documentele de transport. Le verificați pe ecran și le descărcați într-un fișier Excel.</p>
+            </div>
+            <p class="stare">Demo</p>
+          </div>
+          <a class="poza" href="img/freightparse.webp">
+            <img src="img/freightparse.webp" width="1350" height="1080" loading="lazy" alt="Datele extrase dintr-un document de transport, gata de verificat">
+          </a>
         </article>
 
-        <article class="row" data-reveal data-cursor data-label="VIEW">
-          <span class="row__idx">04</span>
-          <h3 class="row__name">FitCheck</h3>
-          <span class="row__stack">SwiftUI · iOS · AI Vision</span>          <p class="row__detail">A SwiftUI iOS app that uses AI to analyze outfits and give instant, useful styling feedback.</p>
+        <!-- 4. Freshly -->
+        <article class="placa freshly">
+          <div class="placa-text">
+            <h3>Freshly</h3>
+            <div class="detalii">
+              <p class="ce-este">Ce expiră în curând</p>
+              <p>Ține evidența alimentelor și arată care urmează să expire.</p>
+            </div>
+            <p class="stare">Aplicație Android</p>
+          </div>
+        </article>
+
+        <!-- 5. Edge -->
+        <article class="placa edge">
+          <div class="placa-text">
+            <h3>Edge</h3>
+            <div class="detalii">
+              <p class="ce-este">Snowboard</p>
+              <p>Scheme și trick-uri pentru snowboard.</p>
+            </div>
+            <p class="stare">Aplicație iOS</p>
+          </div>
+        </article>
+
+      </div>
+
+      <h3 class="alte-titlu">Alte proiecte</h3>
+      <div class="alte">
+        <article>
+          <a class="poza" href="img/planex.webp">
+            <img src="img/planex.webp" width="1440" height="960" loading="lazy" alt="Panou cu sarcini de făcut, în lucru și terminate">
+          </a>
+          <h4>Planex</h4>
+          <p>Organizare de sarcini și notițe.</p>
+        </article>
+        <article>
+          <a class="poza" href="img/everyhand.webp">
+            <img src="img/everyhand.webp" width="1140" height="780" loading="lazy" alt="Prima pagină a platformei de donații Everyhand">
+          </a>
+          <h4>Everyhand</h4>
+          <p>Platformă de donații.</p>
+        </article>
+        <article class="fara-poza">
+          <h4>ChillyChums</h4>
+          <p>Magazin online făcut în familie. În prezent nu mai este online.</p>
+        </article>
+        <article class="fara-poza">
+          <h4>Corector de exerciții pentru sală</h4>
+          <p><strong>În dezvoltare.</strong> Proiect în echipă, cu prietenii.</p>
         </article>
       </div>
     </section>
 
-    <!-- ===== Stack ===== -->
-    <section class="section stack" id="stack">
-      <div class="sec-head">
-        <span class="sec-head__idx" data-reveal>(04)</span>
-        <span class="sec-head__label" data-reveal>STACK</span>
-      </div>
-      <div class="stacklist" data-reveal>
-        <span data-cursor>React</span><i>/</i>
-        <span data-cursor>Node.js</span><i>/</i>
-        <span data-cursor>Python</span><i>/</i>
-        <span data-cursor>TypeScript</span><i>/</i>
-        <span data-cursor>GraphQL</span><i>/</i>
-        <span data-cursor>FastAPI</span><i>/</i>
-        <span data-cursor>Express.js</span><i>/</i>
-        <span data-cursor>WebSockets</span><i>/</i>
-        <span data-cursor>Docker</span><i>/</i>
-        <span data-cursor>Azure</span><i>/</i>
-        <span data-cursor>Java</span><i>/</i>
-        <span data-cursor>Spring Boot</span><i>/</i>
-        <span data-cursor>AI Development</span><i>/</i>
-        <span data-cursor>API Integration</span>
+    <!-- ========== DESPRE NOI ========== -->
+    <section id="despre" class="despre">
+      <h2>Despre noi</h2>
+      <div>
+        <p class="despre-text">Suntem mai mulți care lucrăm la proiectul Berbecar Group. Vrem să ne facem o firmă de IT, prin care să oferim și să prestăm servicii în domeniul IT. Fondatorul proiectului termină facultatea în 2027.</p>
+        <a class="buton buton-contur" href="https://www.linkedin.com/in/razvan-berbecar-a74a21204/" rel="noopener">LinkedIn</a>
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
-    <section class="section contact" id="contact">
-      <div class="sec-head">
-        <span class="sec-head__idx" data-reveal>(05)</span>
-        <span class="sec-head__label" data-reveal>CONTACT</span>
-      </div>
-      <h2 class="contact__big">
-        <span class="l"><span>LET'S</span></span>
-        <span class="l"><span>TALK.</span></span>
-      </h2>
-      <a href="mailto:razvanberbecar1001@gmail.com" class="contact__mail" data-reveal data-cursor data-magnetic>
-        razvanberbecar1001@gmail.com <span>↗</span>
-      </a>
-      <div class="contact__links" data-reveal>
-        <a href="https://github.com/razvanberbecar" target="_blank" rel="noopener" data-cursor>GITHUB</a>
-        <a href="https://www.linkedin.com/in/razvan-berbecar-a74a21204/" target="_blank" rel="noopener" data-cursor>LINKEDIN</a>
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>Spuneți-ne pe scurt de ce aveți nevoie.</p>
+      <a class="telefon-mare" href="tel:+40749293596">0749 293 596</a>
+      <div class="butoane">
+        <a class="buton buton-inchis" href="https://wa.me/40749293596?text=Bun%C4%83%20ziua!%20Am%20v%C4%83zut%20site-ul%20dumneavoastr%C4%83%20%C8%99i%20a%C8%99%20vrea%20s%C4%83%20discut%C4%83m.">Scrieți-ne pe WhatsApp</a>
+        <a class="buton buton-contur" href="mailto:razvanberbecar1001@gmail.com">razvanberbecar1001@gmail.com</a>
       </div>
     </section>
+
   </main>
 
-  <footer class="footer">
-    <span>© 2026 RAZVAN BERBECAR</span>
-    <span>SYNE / SPACE MONO</span>
-    <span>BUILT WITH GSAP</span>
+  <footer>
+    <p>Acest site nu folosește cookie-uri și nu are instrumente de urmărire.</p>
   </footer>
 
-  <script type="module" src="main.js?v=3"></script>
+  <!-- Butoanele mereu la îndemână, doar pe telefon -->
+  <div class="bara-telefon">
+    <a href="tel:+40749293596">Sunați</a>
+    <a href="https://wa.me/40749293596?text=Bun%C4%83%20ziua!%20Am%20v%C4%83zut%20site-ul%20dumneavoastr%C4%83%20%C8%99i%20a%C8%99%20vrea%20s%C4%83%20discut%C4%83m.">WhatsApp</a>
+  </div>
+
 </body>
 </html>

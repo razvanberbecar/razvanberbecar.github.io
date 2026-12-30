@@ -1,27 +1,35 @@
-# Razvan Berbecar — Portfolio
+# razvanberbecar.github.io
 
-A personal portfolio site built with **Three.js** (animated particle background) and
-**GSAP / ScrollTrigger** (scroll-triggered reveals, parallax, custom cursor).
+Site de prezentare în română. Doar HTML și CSS, fără JavaScript, fără pași de construire.
 
-It's a fully static site — no build step, no backend.
+- `index.html`: textele și secțiunile
+- `style.css`: aspectul (culorile și distanțele sunt la început)
+- `img/`: capturile
+- `fonts/`: fonturile Big Shoulders (titluri) și Instrument Sans (text). Ambele au
+  licență liberă, SIL Open Font License 1.1. Păstrează fișierele `...-OFL.txt` lângă ele.
 
-## Sections
-Hero · About · Stack · Projects · Contact
+Ca să vezi site-ul pe calculator, deschide `index.html` cu dublu clic.
 
-## Run locally
-Because it uses ES modules + an import map, it must be served over HTTP (not opened
-as a `file://`). Any static server works. A tiny zero-dependency one is included:
+## Cum adaugi o captură la un proiect
 
-```bash
-node server.js
-# → http://localhost:5173
-```
+1. Pune imaginea în `img/`, de exemplu `img/frontrow.webp`.
+2. În `index.html`, caută „CUM ADAUGI O CAPTURĂ”: acolo sunt rândurile de copiat.
+   Pentru o captură de telefon folosește `class="poza poza-telefon"`.
 
-## Deployment
-Hosted on **GitHub Pages**, served from the `main` branch root.
-`.nojekyll` disables Jekyll processing so files are served as-is.
+Placa proiectului se rearanjează singură.
 
-## Tech
-- [Three.js](https://threejs.org/) `0.160.0`
-- [GSAP](https://gsap.com/) `3.12.5` + ScrollTrigger
-- Vanilla HTML / CSS / JS
+## Dacă schimbi un titlu mare
+
+Titlul paginii, numele proiectelor și numărul de telefon umplu exact lățimea plăcii.
+Dacă textul devine mai lung sau mai scurt, schimbă mărimea lui din `style.css`:
+
+- titlul paginii: `.t1` ... `.t4`, de două ori (o dată pentru telefon, o dată pentru calculator)
+- numele proiectelor: `--marime` din `.frontrow`, `.orar`, `.freight`, `.freshly`, `.edge`
+- numărul de telefon: `.telefon-mare`
+
+## Publicare
+
+Publicarea se face din ramura `main` (GitHub Pages).
+
+După ce modifici `style.css`, mărește numărul din `style.css?v=2` în `index.html`
+(`?v=3`, `?v=4` ...), ca vizitatorii să primească varianta nouă.
