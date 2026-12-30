@@ -280,8 +280,7 @@ h1 .t4 { font-size: 25.3cqi; }
 
 /* ---------- despre mine ---------- */
 .despre { margin-block: var(--spatiu); padding-inline: .5rem; }
-.despre .buton-contur:hover { background: var(--text); border-color: var(--text); color: var(--perete); }
-.despre-text { margin: 1.5rem 0 2rem; font-size: clamp(1.4375rem, 2.6vw, 2.25rem); line-height: 1.35; }
+.despre-text { margin: 1.5rem 0 0; font-size: clamp(1.4375rem, 2.6vw, 2.25rem); line-height: 1.35; }
 @media (min-width: 1000px) {
   .despre { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; }
   .despre-text { margin-top: .25rem; }
