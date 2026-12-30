@@ -13,6 +13,9 @@
   --cerneala-slab: #48526e;
   --albastru: #153a8f;    /* placa principală */
   --galben: #ffb92e;      /* butoane și contact */
+  --text: var(--cerneala);        /* textul direct pe perete */
+  --text-slab: var(--cerneala-slab);
+  --accent: var(--albastru);      /* titlurile serviciilor */
 
   --margine: 12px;        /* de la marginea ecranului la plăci */
   --interior: 1.5rem;     /* din marginea plăcii la text */
@@ -21,6 +24,14 @@
 
   --titlu: "Big Shoulders", "Arial Narrow", Impact, sans-serif;
   --corp: "Instrument Sans", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+/* tema neagră: se schimbă peretele și textul de pe el; plăcile își păstrează culorile */
+:root[data-tema="neagra"] {
+  color-scheme: dark;
+  --perete: #0b0d12;
+  --text: #eef1f7;
+  --text-slab: #a9b2c8;
+  --accent: #8fb0ff;
 }
 @media (min-width: 800px) {
   :root { --margine: 28px; --interior: 2.5rem; --spatiu: 10rem; }
@@ -32,14 +43,14 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font: 400 1.0625rem/1.55 var(--corp);
-  color: var(--cerneala);
+  color: var(--text);
   background: var(--perete);
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
 a:focus-visible { outline: 3px solid var(--cerneala); outline-offset: 3px; box-shadow: 0 0 0 3px var(--alb); }
 
-h1, h2, h3, h4, .oras, .telefon-mare, .nume {
+h1, h2, h3, h4, .telefon-mare, .nume {
   margin: 0;
   font-family: var(--titlu);
   font-weight: 700;
@@ -69,18 +80,27 @@ section { scroll-margin-top: 1.5rem; }
 .buton-inchis:hover { color: var(--cerneala); }
 
 /* ---------- antet ---------- */
-.antet { padding-block: 1rem .25rem; }
+.antet { display: grid; grid-template-columns: 1fr auto; align-items: center; padding-block: 1rem .25rem; }
+.tema {
+  grid-area: 1 / 2; min-height: 44px; margin-right: .5rem; padding: .25rem 1rem;
+  border: 2px solid; border-radius: var(--colt); background: transparent; color: inherit;
+  font: 700 .9375rem/1.2 var(--corp); cursor: pointer;
+}
+.tema[hidden] { display: none; }
+.tema:hover { background: var(--galben); border-color: var(--galben); color: var(--cerneala); }
+.tema:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .nume { display: inline-flex; align-items: center; min-height: 44px; margin-left: .5rem; font-size: 1.75rem; text-decoration: none; }
-nav { display: flex; justify-content: space-between; padding-inline: .5rem; }
+nav { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-inline: .5rem; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: 1rem; text-decoration-color: transparent; transition: text-decoration-color .2s; }
 nav a:hover { text-decoration-color: currentColor; }
 @media (min-width: 700px) {
-  .antet { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
-  nav { gap: 2.25rem; }
+  .antet { display: flex; align-items: center; padding-block: 1rem; }
+  nav { gap: 2.25rem; margin-left: auto; }
+  .tema { margin-left: 2rem; }
 }
 
 /* ---------- placa principală ---------- */
-.firma, .oras, .contact {
+.firma, .contact {
   /* linia subțire din interiorul plăcii */
   outline: 2px solid currentColor; outline-offset: -9px;
   border-radius: calc(var(--colt) * 2);
@@ -92,18 +112,20 @@ nav a:hover { text-decoration-color: currentColor; }
 }
 /* titlul mare: 1cqi = 1% din lățimea plăcii, de aceea umple mereu rândul */
 h1 { white-space: nowrap; line-height: 1; }
-h1 span { font-size: 15.5cqi; }
-.t1, .t4 { display: block; }
-.t2, .t3 { line-height: 1.15; }
-h1 .t1 { font-size: 24.4cqi; margin-bottom: .05em; }
-h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentru virgulele de la ș și ț */
+/* pe telefon sunt patru rânduri, fiecare cu mărimea lui */
+h1 span { display: block; line-height: 1; }
+h1 .t1 { font-size: 29.2cqi; margin-bottom: .04em; }
+h1 .t2 { font-size: 29.7cqi; margin-bottom: .1em; }  /* loc pentru virgulele de la ș și ț */
+h1 .t3 { font-size: 24.2cqi; margin-bottom: .1em; }
+h1 .t4 { font-size: 25.3cqi; }
 .firma-jos { margin-top: 1.75rem; font-size: 1.1875rem; }
 .firma-jos .butoane { display: none; } /* pe telefon sunt în bara de jos */
 
 @media (min-width: 700px) {
   .firma { padding-block: 3rem; }
-  h1 .t1, h1 .t2 { display: inline; font-size: 13cqi; }
-  h1 .t3, h1 .t4 { display: inline; font-size: 13.6cqi; line-height: 1.12; }
+  /* pe calculator sunt două rânduri */
+  h1 .t1, h1 .t2 { display: inline; font-size: 14.3cqi; line-height: 1.1; }
+  h1 .t3, h1 .t4 { display: inline; font-size: 12cqi; line-height: 1.15; }
   .t3::before { content: "\A"; white-space: pre; }
   .firma-jos { display: grid; gap: 1.75rem; margin-top: 2.5rem; font-size: 1.375rem; line-height: 1.45; }
   .firma-jos p { max-width: 36rem; }
@@ -113,28 +135,15 @@ h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentr
   .firma-jos { grid-template-columns: 1fr auto; align-items: end; }
 }
 
-/* ---------- orașele ---------- */
-.orase { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; margin-top: 10px; }
-.oras {
-  display: grid; place-items: center; min-height: 7rem;
-  background: var(--alb); color: var(--albastru); font-size: 3.75rem;
-}
-.orase p { grid-column: 1 / -1; padding: 1rem .5rem 0; font-size: 1.1875rem; }
-@media (min-width: 800px) {
-  .orase { grid-template-columns: 1fr 1.2fr 1.6fr; align-items: center; }
-  .oras { min-height: 9.5rem; font-size: 5.5rem; }
-  .orase p { grid-column: auto; padding: 0 0 0 2rem; font-size: 1.375rem; line-height: 1.4; }
-}
-
 /* ---------- servicii ---------- */
 .servicii { margin-top: var(--spatiu); padding-inline: .5rem; }
 .servicii-titlu p { margin-top: 1.5rem; font-size: 1.1875rem; }
 .servicii-titlu a { font-weight: 700; white-space: nowrap; padding-block: .7rem; }
 .tablou { list-style: none; margin: 2.5rem 0 0; padding: 0; border-bottom: 3px solid; }
 .tablou li { padding: 1.25rem 0 1.75rem; border-top: 3px solid; }
-.tablou h3 { font-size: 2.5rem; line-height: 1.06; color: var(--albastru); transition: transform .25s; }
+.tablou h3 { font-size: 2.5rem; line-height: 1.06; color: var(--accent); transition: transform .25s; }
 .tablou li:hover h3 { transform: translateX(.6rem); }
-.tablou p { margin-top: .75rem; color: var(--cerneala-slab); }
+.tablou p { margin-top: .75rem; color: var(--text-slab); }
 @media (min-width: 1000px) {
   .servicii { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
   .servicii-titlu { position: sticky; top: 2.5rem; }
@@ -148,7 +157,7 @@ h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentr
 /* ---------- proiecte: titlul ---------- */
 #proiecte { margin-top: var(--spatiu); }
 .proiecte-titlu { padding-inline: .5rem; margin-bottom: 2rem; }
-.proiecte-titlu p { margin-top: 1rem; max-width: 24rem; color: var(--cerneala-slab); }
+.proiecte-titlu p { margin-top: 1rem; max-width: 24rem; color: var(--text-slab); }
 @media (min-width: 800px) {
   .proiecte-titlu { display: flex; justify-content: space-between; align-items: end; }
 }
@@ -195,6 +204,8 @@ h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentr
   background: var(--fond); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5rem), 0 100%);
 }
 .edge .detalii { margin-top: .75rem; }
+:root[data-tema="neagra"] .edge { --scris: var(--text); background: #171c2a; }
+:root[data-tema="neagra"] .edge h3 { color: var(--cerneala); }
 
 /* capturile */
 .placa:has(.poza) { align-content: space-between; }
@@ -211,17 +222,23 @@ h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentr
 /* captură de telefon: se vede partea de sus, restul la apăsare */
 .placa .poza-telefon { width: min(17rem, 80%); max-height: 24rem; justify-self: center; margin: 1rem 0 0; border-radius: 1.25rem 1.25rem 0 0; }
 
+/* Freshly și Edge: ecrane de telefon, unul lângă altul */
+.ecrane { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; padding: .25rem 10px 10px; }
+.placa .ecrane .poza { margin: 0; }
+.ecrane .poza::after { content: none; } /* imaginile sunt mici, eticheta le-ar acoperi */
+
+/* FrontRow: capturile stau pe bilet, deasupra liniei de rupere */
+.frontrow .ecrane { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 0 0 1.5rem; }
+.frontrow .ecrane .poza + .poza { width: min(12rem, 70%); }
+
 /* graficul de ture e foarte lat: pe telefon se vede mărit, doar o parte din el */
 @media (max-width: 799px) {
-  .frontrow:has(.poza) { mask: none; } /* pe telefon, decupajele biletului ar cădea peste captură */
   .orar .poza { height: 340px; }
   .orar .poza img { width: 1000px; max-width: none; margin-top: -50px; }
 }
 
 @media (min-width: 800px) {
-  .placi { grid-template-columns: 7fr 5fr; gap: 14px; }
-  .lata { grid-column: 1 / -1; }
-  .freight { grid-row: span 2; }
+  .placi { gap: 14px; }
 
   /* placă lată fără captură: numele mare, textul pe două coloane */
   .lata:not(:has(.poza)) .detalii { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-block: 1.5rem 2rem; }
@@ -232,10 +249,18 @@ h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentr
   .lata .poza { margin: 14px 14px 14px 0; align-self: center; }
   .placa .poza:not(.poza-telefon) { margin-bottom: 14px; }
 
-  /* după ce Freshly sau Edge au captură: FreightParse trece pe toată lățimea */
-  .placi:has(.poza-telefon) { grid-template-columns: 1fr 1fr; }
-  .placi:has(.poza-telefon) .freight { grid-column: 1 / -1; grid-row: auto; grid-template-columns: 5fr 7fr; align-content: stretch; }
-  .placi:has(.poza-telefon) .freight .poza { margin: 50px 14px 14px 0; align-self: center; }
+  .freshly:not(:has(.poza)) { --marime: 32cqi; }
+  .lata .ecrane { gap: 14px; padding: 14px 14px 14px 0; align-self: center; }
+  .placa .ecrane a.poza { margin: 0; }
+  .freshly .ecrane { width: 100%; max-width: 36rem; justify-self: center; padding-block: 14px; }
+  .edge h3 { margin-top: -2.25rem; padding-top: 2.25rem; }
+
+  .lata.frontrow:has(.poza) { grid-template-columns: 1fr; }
+  .lata.frontrow .detalii { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-block: 1.5rem 2rem; }
+  .lata.frontrow .ce-este { font-size: 2rem; margin: 0; }
+  /* coloanele au raportul imaginilor, ca să iasă la fel de înalte */
+  .lata.frontrow .ecrane { grid-template-columns: 1741fr 461fr; padding: 0 0 2rem; }
+  .lata.frontrow .ecrane .poza + .poza { width: 100%; }
 }
 
 /* ---------- alte proiecte ---------- */
@@ -243,7 +268,7 @@ h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentr
 .alte { display: grid; gap: 2.5rem; }
 .alte article > :not(.poza) { margin-inline: .5rem; }
 .alte h4 { margin-top: 1.25rem; font-size: 2rem; line-height: 1.1; }
-.alte p { margin-top: .4rem; color: var(--cerneala-slab); }
+.alte p { margin-top: .4rem; color: var(--text-slab); }
 .alte .fara-poza { border-top: 3px solid; margin-inline: .5rem; }
 .alte article.fara-poza > * { margin-inline: 0; }
 @media (min-width: 800px) {
@@ -254,6 +279,7 @@ h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentr
 
 /* ---------- despre mine ---------- */
 .despre { margin-block: var(--spatiu); padding-inline: .5rem; }
+.despre .buton-contur:hover { background: var(--text); border-color: var(--text); color: var(--perete); }
 .despre-text { margin: 1.5rem 0 2rem; font-size: clamp(1.4375rem, 2.6vw, 2.25rem); line-height: 1.35; }
 @media (min-width: 1000px) {
   .despre { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; }
@@ -278,7 +304,7 @@ h1 .t4 { font-size: 23.4cqi; margin-top: .06em; line-height: .95; } /* loc pentr
   .contact .buton { flex: 0 1 auto; padding-inline: 1.75rem; }
 }
 
-footer { padding-block: 2rem; font-size: 1rem; color: var(--cerneala-slab); }
+footer { padding-block: 2rem; font-size: 1rem; color: var(--text-slab); }
 footer p { padding-inline: .5rem; }
 @media (min-width: 800px) { footer { display: flex; justify-content: space-between; } }
 

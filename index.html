@@ -3,16 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berbecar Group | Site-uri și aplicații pentru firme din Cluj și Zalău</title>
-  <meta name="description" content="Site-uri de prezentare, mentenanță, aplicații web și mobile și automatizări cu AI pentru firme mici din Cluj, Zalău și toată România.">
+  <title>Berbecar Group | Site-uri, aplicații și sisteme software</title>
+  <meta name="description" content="Site-uri, aplicații web și mobile, sisteme software, mentenanță și automatizări cu AI, pentru orice scop și orice industrie.">
   <meta name="theme-color" content="#f1f3f6">
-  <meta property="og:title" content="Berbecar Group | Site-uri și aplicații pentru firme mici">
-  <meta property="og:description" content="Ne putem întâlni în Cluj sau Zalău. Lucrăm pentru firme din toată România.">
+  <meta property="og:title" content="Berbecar Group | Site-uri, aplicații și sisteme software">
+  <meta property="og:description" content="Pentru orice scop și orice industrie, oriunde în România.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://razvanberbecar.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23153a8f'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='2' fill='none' stroke='white'/%3E%3Ctext x='16' y='21.5' font-family='Arial Narrow,Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EBG%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="fonts/BigShoulders-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script>
+    // Tema: cea aleasă din buton sau, fără alegere, cea a telefonului ori a calculatorului.
+    // Rulează aici, sus, ca pagina să nu clipească alb înainte să devină neagră.
+    (function () {
+      var aleasa;
+      try { aleasa = localStorage.getItem('tema'); } catch (e) {}
+      var neagra = aleasa ? aleasa === 'neagra' : matchMedia('(prefers-color-scheme: dark)').matches;
+      if (neagra) document.documentElement.dataset.tema = 'neagra';
+    })();
+  </script>
 </head>
 <body>
 
@@ -24,6 +34,7 @@
       <a href="#despre">Despre noi</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="tema" type="button" hidden>Temă neagră</button>
   </header>
 
   <main>
@@ -32,20 +43,14 @@
          Titlul umple exact lățimea plăcii. Dacă îi schimbi textul, potrivește și
          mărimile din style.css, la "titlul mare". -->
     <section class="firma">
-      <h1><span class="t1">Site-uri și </span><span class="t2">aplicații </span><span class="t3">pentru </span><span class="t4">firme mici</span></h1>
+      <h1><span class="t1">Site-uri, </span><span class="t2">aplicații </span><span class="t3">și sisteme </span><span class="t4">software</span></h1>
       <div class="firma-jos">
-        <p>Suntem Berbecar Group. Vă putem face un site de prezentare, o aplicație sau o automatizare care vă scapă de munca repetitivă.</p>
+        <p>Suntem Berbecar Group. Dezvoltăm soluții pentru orice scop și orice industrie: de la un site de prezentare până la un sistem care automatizează munca repetitivă. Lucrăm cu clienți din toată România.</p>
         <div class="butoane">
           <a class="buton" href="https://wa.me/40749293596?text=Bun%C4%83%20ziua!%20Am%20v%C4%83zut%20site-ul%20dumneavoastr%C4%83%20%C8%99i%20a%C8%99%20vrea%20s%C4%83%20discut%C4%83m.">Scrieți-ne pe WhatsApp</a>
           <a class="buton buton-contur" href="tel:+40749293596">Sunați: 0749 293 596</a>
         </div>
       </div>
-    </section>
-
-    <section class="orase" aria-label="Unde ne putem întâlni">
-      <span class="oras" aria-hidden="true">Cluj</span>
-      <span class="oras" aria-hidden="true">Zalău</span>
-      <p><strong>Ne putem întâlni față în față în Cluj sau Zalău.</strong> Lucrăm și pentru firme din toată România.</p>
     </section>
 
     <!-- ========== SERVICII ========== -->
@@ -75,17 +80,7 @@
     </section>
 
     <!-- ========== PROIECTE ==========
-         CUM ADAUGI O CAPTURĂ la FrontRow, Freshly sau Edge:
-         1. Pune imaginea în folderul img/, de exemplu img/frontrow.webp
-         2. Copiază rândurile de mai jos imediat înainte de </article> la proiectul respectiv
-            și schimbă numele fișierului, lățimea, înălțimea și descrierea:
-
-            <a class="poza" href="img/frontrow.webp">
-              <img src="img/frontrow.webp" width="1440" height="900" loading="lazy" alt="Ce se vede în imagine">
-            </a>
-
-         Pentru o captură de telefon (înaltă și îngustă) scrie class="poza poza-telefon".
-         Placa se rearanjează singură. -->
+         Cum adaugi o captură: vezi README.md. -->
     <section id="proiecte">
       <div class="proiecte-titlu">
         <h2>Proiecte</h2>
@@ -100,9 +95,17 @@
             <h3>FrontRow</h3>
             <div class="detalii">
               <p class="ce-este">Vânzare de bilete</p>
-              <p>Bilete vândute online. Cumpărătorul primește confirmarea pe e-mail și un cod QR.</p>
+              <p>Bilete vândute online, cu confirmare pe e-mail și cod QR. La intrare, biletul se verifică după cod, iar organizatorul își vede vânzările.</p>
             </div>
-            <p class="stare">Proiect propriu, funcțional</p>
+            <div class="ecrane">
+              <a class="poza" href="img/frontrow-evenimente.webp">
+                <img src="img/frontrow-evenimente.webp" width="1440" height="827" loading="lazy" alt="Lista evenimentelor din FrontRow, cu prețul biletelor">
+              </a>
+              <a class="poza" href="img/frontrow-bilet.webp">
+                <img src="img/frontrow-bilet.webp" width="390" height="846" loading="lazy" alt="Biletul cu cod QR, deschis pe telefon">
+              </a>
+            </div>
+            <p class="stare">Proiect funcțional</p>
           </div>
         </article>
 
@@ -122,7 +125,7 @@
         </article>
 
         <!-- 3. FreightParse -->
-        <article class="placa freight">
+        <article class="placa lata freight">
           <div class="placa-text">
             <h3>FreightParse</h3>
             <div class="detalii">
@@ -137,7 +140,7 @@
         </article>
 
         <!-- 4. Freshly -->
-        <article class="placa freshly">
+        <article class="placa lata freshly">
           <div class="placa-text">
             <h3>Freshly</h3>
             <div class="detalii">
@@ -146,17 +149,36 @@
             </div>
             <p class="stare">Aplicație Android</p>
           </div>
+          <div class="ecrane">
+            <a class="poza" href="img/freshly-lista.webp">
+              <img src="img/freshly-lista.webp" width="380" height="846" loading="lazy" alt="Lista alimentelor din Freshly, cu ce a expirat și ce expiră în curând">
+            </a>
+            <a class="poza" href="img/freshly-adaugare.webp">
+              <img src="img/freshly-adaugare.webp" width="380" height="846" loading="lazy" alt="Formularul prin care adaugi un aliment în Freshly">
+            </a>
+          </div>
         </article>
 
         <!-- 5. Edge -->
-        <article class="placa edge">
+        <article class="placa lata edge">
           <div class="placa-text">
             <h3>Edge</h3>
             <div class="detalii">
               <p class="ce-este">Snowboard</p>
               <p>Scheme și trick-uri pentru snowboard.</p>
             </div>
-            <p class="stare">Aplicație iOS</p>
+            <p class="stare">Aplicație iOS <span>Imagini din designul aplicației</span></p>
+          </div>
+          <div class="ecrane">
+            <a class="poza" href="img/edge-acasa.webp">
+              <img src="img/edge-acasa.webp" width="600" height="1303" loading="lazy" alt="Designul ecranului de pornire Edge, cu trick-uri recente">
+            </a>
+            <a class="poza" href="img/edge-trickuri.webp">
+              <img src="img/edge-trickuri.webp" width="600" height="1303" loading="lazy" alt="Designul listei de trick-uri din Edge">
+            </a>
+            <a class="poza" href="img/edge-laborator.webp">
+              <img src="img/edge-laborator.webp" width="600" height="1303" loading="lazy" alt="Designul ecranului în care îți compui propriul trick">
+            </a>
           </div>
         </article>
 
@@ -184,7 +206,7 @@
         </article>
         <article class="fara-poza">
           <h4>Corector de exerciții pentru sală</h4>
-          <p><strong>În dezvoltare.</strong> Proiect în echipă, cu prietenii.</p>
+          <p><strong>În dezvoltare.</strong></p>
         </article>
       </div>
     </section>
@@ -220,6 +242,29 @@
     <a href="tel:+40749293596">Sunați</a>
     <a href="https://wa.me/40749293596?text=Bun%C4%83%20ziua!%20Am%20v%C4%83zut%20site-ul%20dumneavoastr%C4%83%20%C8%99i%20a%C8%99%20vrea%20s%C4%83%20discut%C4%83m.">WhatsApp</a>
   </div>
+
+  <script>
+    // Butonul de temă. Alegerea rămâne doar în browserul vizitatorului.
+    (function () {
+      var buton = document.querySelector('.tema');
+      var radacina = document.documentElement;
+      var culoareBrowser = document.querySelector('meta[name="theme-color"]');
+      function arata() {
+        var neagra = radacina.dataset.tema === 'neagra';
+        buton.textContent = neagra ? 'Temă albă' : 'Temă neagră';
+        culoareBrowser.content = neagra ? '#0b0d12' : '#f1f3f6';
+      }
+      buton.addEventListener('click', function () {
+        var neagra = radacina.dataset.tema !== 'neagra';
+        if (neagra) radacina.dataset.tema = 'neagra';
+        else delete radacina.dataset.tema;
+        try { localStorage.setItem('tema', neagra ? 'neagra' : 'alba'); } catch (e) {}
+        arata();
+      });
+      buton.hidden = false;
+      arata();
+    })();
+  </script>
 
 </body>
 </html>
